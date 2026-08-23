@@ -1,0 +1,11 @@
+# System directories (not part of the game project)
+.ssh/
+logs/
+lost+found/
+opencode/
+repos/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
