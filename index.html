@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Space Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-overlay">
+            <div id="startScreen">
+                <h1>🚀 SPACE SHOOTER</h1>
+                <p>Destroy enemies, survive, and set new high scores!</p>
+                <button id="startBtn">START GAME</button>
+                <div id="controlsInfo">
+                    <span>WASD / Arrow Keys: Move</span>
+                    <span>Space / Click: Shoot</span>
+                    <span>P: Pause</span>
+                </div>
+            </div>
+            <div id="gameOverScreen" style="display:none;">
+                <h1>💀 GAME OVER</h1>
+                <p>Score: <span id="finalScore">0</span></p>
+                <p>High Score: <span id="finalHighScore">0</span></p>
+                <button id="restartBtn">PLAY AGAIN</button>
+            </div>
+            <div id="hud">
+                <div id="score">Score: 0</div>
+                <div id="highScore">High: 0</div>
+                <div id="level">Level: 1</div>
+                <div id="lives">Lives: ❤️❤️❤️</div>
+                <div id="powerupStatus"></div>
+            </div>
+            <div id="pauseOverlay" style="display:none;">
+                <h2>⏸️ PAUSED</h2>
+                <p>Press P to resume</p>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

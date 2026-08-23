@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    touch-action: none;
+}
+body {
+    background: #0a0a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+#gameContainer {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 16px;
+    box-shadow: 0 0 60px rgba(0,100,255,0.3);
+    overflow: hidden;
+}
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #0a0a1a;
+}
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+#ui-overlay > * {
+    pointer-events: auto;
+}
+#startScreen, #gameOverScreen, #pauseOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    text-align: center;
+}
+#startScreen h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, #00d4ff, #7b2ffc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(0,212,255,0.4);
+    margin-bottom: 10px;
+}
+#startScreen p {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+button {
+    padding: 14px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #00d4ff, #7b2ffc);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+    pointer-events: auto;
+}
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(0,212,255,0.6);
+}
+button:active {
+    transform: scale(0.95);
+}
+#controlsInfo {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #888;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+#controlsInfo span {
+    background: rgba(255,255,255,0.05);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+#hud {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+#hud > div {
+    background: rgba(0,0,0,0.5);
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+}
+#powerupStatus {
+    font-size: 0.85rem;
+    color: #ffdd57;
+}
+#gameOverScreen h1 {
+    font-size: 3rem;
+    color: #ff4757;
+    text-shadow: 0 0 40px rgba(255,71,87,0.5);
+}
+#gameOverScreen p {
+    font-size: 1.2rem;
+    margin: 8px 0;
+}
+#gameOverScreen #finalScore {
+    font-weight: bold;
+    color: #ffdd57;
+}
+#gameOverScreen #finalHighScore {
+    font-weight: bold;
+    color: #00d4ff;
+}
+#pauseOverlay h2 {
+    font-size: 3rem;
+    color: #ffdd57;
+}
+#pauseOverlay p {
+    font-size: 1.2rem;
+    color: #aaa;
+}
+@media (max-width: 600px) {
+    #startScreen h1 { font-size: 2.2rem; }
+    #controlsInfo { font-size: 0.7rem; gap: 8px; }
+    #hud { font-size: 0.7rem; }
+    #hud > div { padding: 4px 10px; }
+    button { padding: 10px 24px; font-size: 1rem; }
+}
+@media (max-aspect-ratio: 16/9) {
+    #gameContainer {
+        max-width: 100vw;
+        aspect-ratio: auto;
+        height: 100vh;
+    }
+}
